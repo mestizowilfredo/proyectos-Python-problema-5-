@@ -1,0 +1,20 @@
+def calcular_jornada(lun, mar, mie, jue, vie):
+    total = lun + mar + mie + jue + vie
+    if total > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+    return total, clasificacion
+
+equipo = [
+    ["Carlos", 8, 9, 8, 10, 8], 
+    ["María",7 , 8, 7, 8, 7],
+    ["Luis", 9, 9, 8, 9, 9],
+    ["Ana", 8, 8, 8, 8, 8]
+]
+
+print("=== INFORME DE HORAS SEMANALES ===")
+for persona in equipo:
+    nombre = persona[0]
+    total_horas, tipo_jornada = calcular_jornada(persona[1], persona[2], persona[3], persona[4], persona[5])
+    print(f"{nombre} | Total horas: {total_horas} | Clasificación: {tipo_jornada}")
